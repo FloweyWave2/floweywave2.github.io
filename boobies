@@ -1,1 +1,406 @@
-k
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+    background: #000;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.8s ease, visibility 1.8s;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* INITIAL VOID */
+
+#void {
+    background: #000;
+    align-items: flex-end;
+    padding-bottom: 13vh;
+}
+
+.input-container {
+    width: min(390px, 85vw);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 17px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 300;
+    outline: none;
+    text-align: center;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: rgba(255,255,255,0.65);
+    background: rgba(255,255,255,0.07);
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.3);
+}
+
+button {
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+button:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: white;
+}
+
+/* HOLY LIGHT TRANSITION */
+
+#flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#flash.bright {
+    animation: holyLight 2.8s ease forwards;
+}
+
+@keyframes holyLight {
+    0% { opacity: 0; }
+    30% { opacity: 1; }
+    65% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* ANGELIC SCREEN */
+
+#angel {
+    background:
+        radial-gradient(ellipse at 50% 0%, #fff 0%, #f8f5ed 38%, #e8e3d8 100%);
+    color: #24211d;
+    overflow-y: auto;
+    padding: 60px 20px;
+    align-items: center;
+}
+
+.angel-content {
+    width: min(900px, 100%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 27px;
+    animation: reveal 3s ease both;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.riddle {
+    font-size: clamp(12px, 1.7vw, 16px);
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 1.5px;
+    overflow-wrap: anywhere;
+}
+
+.riddle-image {
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+#angel input {
+    color: #28231f;
+    border-color: rgba(70,60,50,0.25);
+    background: rgba(255,255,255,0.4);
+}
+
+#angel input::placeholder {
+    color: rgba(40,35,30,0.4);
+}
+
+#angel input:focus {
+    border-color: #9c8b73;
+}
+
+#angel button {
+    color: #44392e;
+    border-color: rgba(70,60,50,0.25);
+    background: rgba(255,255,255,0.45);
+}
+
+#angel button:hover {
+    background: white;
+    border-color: #8d7b64;
+}
+
+.angel-input {
+    width: min(390px, 85vw);
+    margin-top: 20px;
+}
+
+/* PINK ENDING */
+
+#darkness {
+    background:
+        radial-gradient(ellipse at center, #fff1f7 0%, #f5c5dc 45%, #dc91b6 100%);
+    color: #653e55;
+}
+
+.download-button {
+    padding: 22px 45px;
+    background: rgba(255,255,255,0.35);
+    border: 1px solid rgba(255,255,255,0.75);
+    color: #754a65;
+    font-size: 13px;
+    letter-spacing: 5px;
+    box-shadow: 0 10px 50px rgba(130,60,100,0.1);
+    backdrop-filter: blur(15px);
+}
+
+.download-button:hover {
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 10px 60px rgba(130,60,100,0.2);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    #angel {
+        padding: 35px 18px;
+    }
+
+    .angel-content {
+        gap: 20px;
+    }
+
+    .riddle {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- THE VOID -->
+
+<section id="void" class="screen active">
+    <form class="input-container" id="hopeForm">
+        <input
+            id="hopeInput"
+            type="text"
+            placeholder=""
+            autocomplete="off"
+            spellcheck="false"
+        >
+        <button type="submit">Enter</button>
+    </form>
+</section>
+
+
+<!-- LIGHT TRANSITION -->
+
+<div id="flash"></div>
+
+
+<!-- THE REVELATION -->
+
+<section id="angel" class="screen">
+    <div class="angel-content">
+
+        <p class="riddle">
+            .. - / -.-. .- -. -. --- - / -... . / ... . . -. --..-- / -.-. .- -. -. --- - / -... . / ..-. . .-.. -
+        </p>
+
+        <p class="riddle">
+            ᚲᚨᚾᚾᛟᛏ ᛒᛖ ᚺᛖᚨᚱᛞ, ᚲᚨᚾᚾᛟᛏ ᛒᛖ ᛊᛗᛖᛚᛏ.
+        </p>
+
+        <img
+            class="riddle-image"
+            src="samsink.png"
+            alt=""
+        >
+
+        <p class="riddle">
+            CAACCGTGCGCAAGAACGCCCGTCCTAACTCACTGCAGAACGGACGTTCGTACGCCCTATAGAACGGCCTCAAGAACGCGCGGCCGTACGTACTATAGTG
+        </p>
+
+        <p class="riddle">
+            ⁣⁮ ‍⁩⁧⁠⁭ ᠎⁣⁬⁭⁮ ​⁨﻿ ᠎⁩⁦⁦⁩​⁭ ​᠎⁮⁠⁬,
+        </p>
+
+        <p class="riddle">
+            ⠠⠑⠝⠙⠎ ⠇⠊⠋⠑, ⠅⠊⠇⠇⠎ ⠇⠁⠥⠛⠓⠞⠑⠗.
+        </p>
+
+        <form class="input-container angel-input" id="darkForm">
+            <input
+                id="darkInput"
+                type="text"
+                placeholder=""
+                autocomplete="off"
+                spellcheck="false"
+            >
+            <button type="submit">Enter</button>
+        </form>
+
+    </div>
+</section>
+
+
+<!-- THE SECRET -->
+
+<section id="darkness" class="screen">
+
+    <a
+        href="./Tajemstv%C3%AD.zip"
+        download="Tajemství.zip"
+        style="text-decoration:none;"
+    >
+        <button class="download-button">
+            Download
+        </button>
+    </a>
+
+</section>
+
+
+<script>
+
+const voidScreen = document.getElementById("void");
+const angelScreen = document.getElementById("angel");
+const darknessScreen = document.getElementById("darkness");
+const flash = document.getElementById("flash");
+
+let transitioning = false;
+
+function switchScreen(from, to) {
+    from.classList.remove("active");
+    to.classList.add("active");
+}
+
+function revealAngel() {
+    if (transitioning) return;
+    transitioning = true;
+
+    flash.classList.remove("bright");
+    void flash.offsetWidth;
+    flash.classList.add("bright");
+
+    setTimeout(() => {
+        switchScreen(voidScreen, angelScreen);
+    }, 1350);
+
+    setTimeout(() => {
+        transitioning = false;
+    }, 2800);
+}
+
+function revealDarkness() {
+    if (transitioning) return;
+    transitioning = true;
+
+    switchScreen(angelScreen, darknessScreen);
+
+    setTimeout(() => {
+        transitioning = false;
+    }, 1800);
+}
+
+
+// FIRST PASSWORD: HOPE
+
+document.getElementById("hopeForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const answer = document.getElementById("hopeInput").value.trim();
+
+    if (["Hope", "hope", "Hope.", "hope."].includes(answer)) {
+        revealAngel();
+    }
+});
+
+
+// SECOND PASSWORD: DARKNESS
+
+document.getElementById("darkForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const answer = document.getElementById("darkInput").value.trim();
+
+    if (["Darkness", "darkness"].includes(answer)) {
+        revealDarkness();
+    }
+});
+
+</script>
+
+</body>
+</html>
